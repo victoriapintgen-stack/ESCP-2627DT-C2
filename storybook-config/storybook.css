@@ -1,0 +1,19 @@
+html, body { background: #101010; color: #fff; }
+.gig-story-shell { max-width: 480px; min-height: 100px; padding: 18px; margin: auto; font-family: Inter, sans-serif; color: #fff; background: #101010; }
+.gig-story-shell :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.gig-story-shell .topbar, .gig-story-shell .tabbar { position: relative; }
+.gig-story-shell .filter-sheet { position: relative; inset: auto; min-height: 660px; }
+.gig-story-shell .map-preview { position: relative; inset: auto; }
+.gig-story-shell .schematic-map + .map-preview { position: absolute; inset: auto 12px 12px; }
+.gig-story-shell .bookmark { min-width: 44px; min-height: 44px; }
+.gig-story-shell .chip { min-height: 44px; }
+.gig-story-stack { display: grid; gap: 12px; }
+.gig-story-label { color: #a3a3a3; font-size: 12px; line-height: 1.5; }
+.gig-story-shell .ds-state-grid { grid-template-columns: 1fr; }
+.gig-story-shell .ds-state-grid p { font-size: 12px; }
+.gig-story-shell .ds-state-grid strong { font-size: 12px; }
+.gig-story-shell .ds-form-grid { grid-template-columns: 1fr; }
+.gig-story-shell .ds-form-grid label { font-size: 12px; }
+.gig-story-shell .ds-form-grid input, .gig-story-shell .ds-form-grid select { min-height: 44px; }
+.gig-story-shell .ds-sheet-sample { position: relative; }
+@media (prefers-reduced-motion: reduce) { .gig-story-shell *, .gig-story-shell *::before, .gig-story-shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

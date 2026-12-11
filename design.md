@@ -394,7 +394,7 @@ This is a **two-sided flow**: professional users should also be able to return t
 
 ### 8.1 Role, stack, and status
 
-**Storybook is a required coursework deliverable.** A standalone built-in **`DesignSystemScreen` [E]** demonstrates UI patterns but is **not Storybook**. The supplied `package.json` has **React 19**, **TypeScript**, **Vite 8**, and **Tailwind CSS 4** but contains **no Storybook dependency or `.storybook` configuration**. Thus **[NS] Storybook is not implemented in the supplied export**.
+**Storybook is a required coursework deliverable.** A standalone built-in **`DesignSystemScreen` [E]** demonstrates UI patterns but is **not Storybook**. The supplied `package.json` has **React 19**, **TypeScript**, **Vite 8**, and **Tailwind CSS 4** but contains **no Storybook dependency or `.storybook` configuration**. Thus **[NS] Storybook was not implemented in the original Figma export**. A separate React/Vite Storybook implementation is now supplied in `storybook-config/` and `stories/`; runtime validation is still pending. See the implementation addendum below and [`STORYBOOK.md`](STORYBOOK.md).
 
 **[R]** Add a version-compatible **Storybook for React + Vite** installation to the final repository. Use the same locally bundled fonts, icons and CSS tokens as the prototype. Storybook runs locally as a development tool; the deployed prototype must not require any external API. Avoid assuming a particular Storybook major version without checking package compatibility when implementing.
 
@@ -506,6 +506,14 @@ export const Loading: Story = { args: { loading: true } };
 ### 8.6 Storybook quality gates
 
 **[R]** A component is considered documented when its stories: (1) render with local assets, (2) apply the documented GIG colors and typography, (3) show relevant states, (4) have readable labels and visible keyboard focus, (5) handle a reduced-motion preference where animated, and (6) have no console errors. Automated accessibility checks should be added where tooling allows; passing automated checks does not replace manual keyboard and screen-reader review.
+
+---
+
+### 8.7 Implementation addendum — 11 December 2026
+
+The coursework repository now includes a React/Vite Storybook source implementation covering all 24 component families in §8.4 plus foundations and the schematic map. There are 26 story groups and 84 authored stories, including nine `play` interaction scenarios. The original application CSS is reused; existing exported components are rendered directly when possible. Patterns that were inline in the original design-system screen are isolated in `stories/patterns.tsx` for review, not represented as fully refactored production components.
+
+The actual configuration uses `storybook-config/` and `stories/` rather than the recommended refactor tree in §8.2. Run `pnpm install --no-frozen-lockfile`, `pnpm storybook` and `pnpm build-storybook` from the repository root. See [`STORYBOOK.md`](STORYBOOK.md) for the exact coverage map and verification instructions. Storybook uses fictional fixtures, original local SVG placeholders and locally installed Inter font assets; these substitutions apply to Storybook only and do not alter the Figma application's media. Syntax parsing has been checked; package installation, browser rendering, accessibility and interaction outcomes remain unverified.
 
 ---
 
@@ -765,7 +773,7 @@ These are **[R] future possibilities**, not implemented or approved first-MVP re
 | **Opportunities** | Optional limited fictional opportunity briefs (P1) | Full apply/manage lifecycle in Gigs | Treat as extended visual reference, not approved P0. |
 | **Reviews / Verified** | Fictional data only, no real reputation | Demo review cards and VERFIED-style badges | Label clearly as demo or omit unsupported credibility claims. |
 | **External services** | No APIs / no real data | Unsplash photos and Google-hosted Inter font URLs | **Must replace remote asset/font dependencies** for offline/API-free runtime. |
-| **Storybook** | Mandatory in `design.md` assignment | Built-in design-system screen, no Storybook package | **Implement actual Storybook stories**; gallery alone is insufficient. |
+| **Storybook** | Mandatory in `design.md` assignment | Original built-in design-system screen; separate Storybook source now supplied | Verify installation, build and browser interaction results. |
 | **User research** | `evidence.md` labels insights as hypotheses | Design presents assumed use cases | Do not represent design examples as interview evidence or measured outcomes. |
 
 ### 14.2 Final acceptance checklist
@@ -787,7 +795,7 @@ Use this checklist during design-to-development handoff; unchecked items should 
 ### 14.3 Implementation priority
 
 1. **Documentation complete:** this `design.md` specifies the export-observed design and needed Storybook coverage.
-2. **Required code work:** remove runtime remote assets, split presentational components from business logic, and add real Storybook stories.
+2. **Required code work:** validate the supplied Storybook stories; remove remaining remote assets from the application and continue modularizing presentational components as needed.
 3. **Required PRD work:** append Skeleton to the existing `product.md`, based on actual mobile screen structure, preserving preceding content exactly.
 4. **Required validation:** test accessibility, fictional date/currency clarity, local-only inquiries, filter/map coherence and no-API compliance.
 

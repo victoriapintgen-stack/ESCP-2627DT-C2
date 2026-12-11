@@ -1,5 +1,6 @@
 [README.md](https://github.com/user-attachments/files/34433379/README.md)
 # GIG — Connect the People Behind Every Event
+
 ## Interactive App Demo
 
 [Try our GIG App](https://www.figma.com/make/jW0nRk5hDlbpdfSqLr8xcn/GIG-APP?t=sFpDh6MmS1gjxoQv-20&fullscreen=1)
@@ -9,7 +10,7 @@
 > **ESCP Business School · Bachelor in Management · Digital Transformation**  
 > **Group assignment:** Digital Product Design — agentic coding prototype  
 > **Submission deadline:** 11 December 2026 (end of day)  
-> **Project status:** Documentation and Figma-derived design prepared; prototype and Storybook must be validated before final submission.
+> **Project status:** Documentation, Figma-derived application source and Storybook source prepared. Final dependency installation, build and browser validation remain to be verified.
 
 ## Table of Contents
 
@@ -152,6 +153,9 @@ GIG/
 ├── design.md
 ├── strategy.md              # optional working document
 ├── package.json
+├── STORYBOOK.md
+├── storybook-config/
+├── stories/
 ├── pnpm-lock.yaml
 ├── index.html
 ├── vite.config.ts
@@ -179,7 +183,7 @@ This is a **layout guide**, not a claim that every file is present in your final
 From the directory containing `package.json`:
 
 ```bash
-pnpm install
+pnpm install --no-frozen-lockfile
 pnpm dev
 ```
 
@@ -203,7 +207,26 @@ The build command produces a static frontend distribution (typically `dist/`). T
 | `pnpm preview` | Preview the compiled build locally |
 | `pnpm format` | Run the configured `oxfmt` formatter |
 
-**Storybook and automated tests:** The initial exported `package.json` does **not** currently provide Storybook or test scripts. These must be added and verified if they form part of the final submitted application. Do not assume `pnpm storybook` or `pnpm test` works until configured.
+**Storybook and automated interaction examples:** The updated `package.json` adds Storybook for React/Vite. The original Figma lockfile predates this dependency update: run `pnpm install --no-frozen-lockfile` and commit the regenerated `pnpm-lock.yaml` after a successful install. No full-app automated test suite is claimed.
+
+### Run the design system (Storybook)
+
+From the repository root, using Node.js 22.12+ (or a newer supported LTS) and pnpm 10:
+
+```bash
+pnpm install --no-frozen-lockfile
+pnpm storybook
+```
+
+Open `http://localhost:6006`. Select Foundations, Navigation, Actions, Inputs, Forms, Discovery, Map, Feedback, Profile, Events or Overlays in the sidebar. Stories show the 24 component families in `design.md`, plus foundations and the schematic map (26 groups / 84 stories). Interaction examples and accessibility checks are available in the Storybook panels. Use the viewport menu to inspect mobile and desktop layouts.
+
+To compile a static copy:
+
+```bash
+pnpm build-storybook
+```
+
+The output is `storybook-static/`. It can be served by a static HTTP server. The Storybook config is in `storybook-config/` (explicit `-c` option in both scripts), stories in `stories/`. See [`STORYBOOK.md`](STORYBOOK.md) for coverage, implementation notes and validation steps. No browser/build test result is asserted until these commands and checks have actually completed.
 
 ## How to Explore the Prototype
 
@@ -228,7 +251,7 @@ The supplied Figma Make design establishes a **mobile-first dark visual language
 
 **Figma reference:** The source of visual design is the team's Figma work and its supplied exported application. A shareable native Figma frame link has not been included here, because none was supplied for verification. The repository can add a verified project/frame link later.
 
-**Storybook requirement:** The assignment explicitly requires a design system **including Storybook**. A static component gallery or design-system screen does **not** replace a working Storybook configuration. The final repository should include reusable component stories, relevant visual states, and instructions for running Storybook; see [`design.md`](design.md#8-storybook-specification) for the required coverage.
+**Storybook requirement:** The assignment explicitly requires a design system **including Storybook**. A static component gallery or design-system screen does **not** replace a working Storybook configuration. The supplied Storybook source includes component stories, visual states and run instructions; final build and browser checks remain open. See [`design.md`](design.md#8-storybook-specification) for the required coverage.
 
 ## Research and Validation
 
@@ -263,7 +286,7 @@ The ESCP prototype requirements explicitly specify **agentic coding**, **web tec
 
 1. **Geography and currency:** The original strategy proposes a **Berlin/EUR** example market, while the Figma-derived export contains **UK/GBP** examples. Choose one fictional demonstration market and make the final screens and data consistent.
 2. **Remote assets:** The supplied export references externally hosted **Unsplash images** and a **Google Fonts** stylesheet. Bundle permitted visual assets locally or replace them before presenting the application as fully offline / free of runtime third-party dependencies.
-3. **Storybook:** Implement and verify actual Storybook stories; their specification in `design.md` alone is insufficient.
+3. **Storybook:** Source, configuration and stories are supplied; install dependencies, regenerate the lockfile and verify the build and interactions.
 4. **Requirements versus implementation:** Check PRD acceptance criteria against the working code. The Figma export includes extended Events/Gigs workflows that should not silently redefine the approved MVP.
 5. **Research provenance:** Preserve the distinction between source-supported competitor observations and unvalidated user hypotheses.
 6. **Brand consistency:** Use **GIG** in the final app and presentation; document the preserved EventGrid wording in earlier files.
@@ -278,7 +301,7 @@ Use this checklist **before** submitting the repository; unchecked tasks are not
 - [ ] `product.md` contains **Strategy, Scope, Structure, and Skeleton**.
 - [ ] `architecture.md` documents the actual final stack and data handling.
 - [ ] `design.md` reflects the Figma implementation and provides Storybook specifications.
-- [ ] The repository contains a **working Storybook installation and component stories**.
+- [ ] Storybook dependencies install successfully, the static build succeeds, and component stories render and pass interaction checks.
 - [ ] The React application installs and starts using the documented commands.
 - [ ] `pnpm build` succeeds on a clean checkout.
 - [ ] The core organizer discovery and supplier publishing journeys work as specified.

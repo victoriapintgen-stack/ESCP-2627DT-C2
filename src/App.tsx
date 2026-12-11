@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react"
 
-type Tab = "home" | "explore" | "events" | "gigs" | "profile"
+export type Tab = "home" | "explore" | "events" | "gigs" | "profile"
 type IconName = Tab | "search" | "bell" | "arrow" | "heart" | "pin" | "clock" | "calendar" | "close" | "plus" | "check"
 
-type Listing = {
+export type Listing = {
   id: string
   title: string
   type: string
@@ -28,7 +28,7 @@ type ProfileData = {
   availability: string
 }
 
-type MarketplaceListing = {
+export type MarketplaceListing = {
   id: string
   title: string
   category: string
@@ -74,7 +74,7 @@ type EventProject = {
   status: string
 }
 
-type Opportunity = {
+export type Opportunity = {
   id: string
   eventId: string
   title: string
@@ -1233,7 +1233,7 @@ const featuredProviderListings: MarketplaceListing[] = providers.map(
   }),
 )
 
-function Icon({
+export function Icon({
   name,
   size = 22,
   filled = false,
@@ -1352,7 +1352,7 @@ function SectionTitle({
   )
 }
 
-function BookmarkButton({
+export function BookmarkButton({
   id,
   saved,
   onToggle,
@@ -1370,13 +1370,14 @@ function BookmarkButton({
         onToggle(id)
       }}
       aria-label={saved ? "Remove from saved" : "Save listing"}
+      aria-pressed={saved}
     >
       <Icon name="heart" size={19} filled={saved} />
     </button>
   )
 }
 
-function ProviderCard({
+export function ProviderCard({
   item,
   saved,
   onToggle,
@@ -1392,6 +1393,7 @@ function ProviderCard({
       className="provider-card"
       onClick={onOpen}
       onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return
         if (onOpen && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault()
           onOpen()
@@ -1415,7 +1417,7 @@ function ProviderCard({
   )
 }
 
-function ListingRow({
+export function ListingRow({
   item,
   saved,
   onToggle,
@@ -1444,7 +1446,7 @@ function ListingRow({
   )
 }
 
-function SearchBar({
+export function SearchBar({
   value,
   onChange,
   placeholder = "Search people, places, services",
@@ -1475,7 +1477,7 @@ function SearchBar({
   )
 }
 
-function EmptyState({ title, text }: { title: string text: string }) {
+export function EmptyState({ title, text }: { title: string; text: string }) {
   return (
     <div className="empty-state">
       <span>NO RESULTS</span>
@@ -1640,7 +1642,7 @@ function Home({
   )
 }
 
-type MarketFilters = {
+export type MarketFilters = {
   category: string
   expertise: string
   city: string
@@ -1651,7 +1653,7 @@ type MarketFilters = {
   capacity: string
 }
 
-const emptyMarketFilters: MarketFilters = {
+export const emptyMarketFilters: MarketFilters = {
   category: "All",
   expertise: "All",
   city: "",
@@ -1662,7 +1664,7 @@ const emptyMarketFilters: MarketFilters = {
   capacity: "",
 }
 
-function MarketListingCard({
+export function MarketListingCard({
   listing,
   saved,
   onToggle,
@@ -1678,6 +1680,7 @@ function MarketListingCard({
       className="market-card"
       onClick={() => onOpen(listing)}
       onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault()
           onOpen(listing)
@@ -1709,7 +1712,7 @@ function MarketListingCard({
   )
 }
 
-function FilterSheet({
+export function FilterSheet({
   filters,
   onApply,
   onClose,
@@ -1852,7 +1855,7 @@ function FilterSheet({
   )
 }
 
-function CityMap({
+export function CityMap({
   saved,
   toggleSaved,
   onOpen,
@@ -2292,7 +2295,7 @@ function ListingDetails({
   )
 }
 
-function InquiryScreen({
+export function InquiryScreen({
   listing,
   onBack,
 }: {
@@ -3468,7 +3471,7 @@ const emptyOpportunityFilters: OpportunityFilters = {
   budget: "",
 }
 
-function OpportunityCard({
+export function OpportunityCard({
   opportunity,
   saved,
   onToggle,
@@ -3484,6 +3487,7 @@ function OpportunityCard({
       className="opportunity-card"
       onClick={onOpen}
       onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault()
           onOpen()
@@ -4313,7 +4317,7 @@ function toggleItem(items: string[], item: string) {
     : [...items, item]
 }
 
-function RoleSelection({
+export function RoleSelection({
   onContinue,
 }: {
   onContinue: (audiences: string[], roles: string[]) => void
@@ -4554,7 +4558,7 @@ function EditProfile({
   )
 }
 
-function PortfolioHeading({ index, title }: { index: string title: string }) {
+function PortfolioHeading({ index, title }: { index: string; title: string }) {
   return (
     <div className="portfolio-heading">
       <span>{index}</span>
@@ -4816,7 +4820,7 @@ function Profile({
   )
 }
 
-function DesignSystemScreen({ onBack }: { onBack: () => void }) {
+export function DesignSystemScreen({ onBack }: { onBack: () => void }) {
   const [selectedChip, setSelectedChip] = useState("DJs")
   return (
     <section className="page-section design-system-screen">
@@ -5931,7 +5935,7 @@ function CreateEventWizard({
   )
 }
 
-function TopBar() {
+export function TopBar() {
   return (
     <header className="topbar">
       <span className="wordmark">
@@ -5942,13 +5946,33 @@ function TopBar() {
   )
 }
 
-const tabs: { id: Tab label: string }[] = [
+const tabs: { id: Tab; label: string }[] = [
   { id: "home", label: "Home" },
   { id: "explore", label: "Explore" },
   { id: "events", label: "Events" },
   { id: "gigs", label: "Gigs" },
   { id: "profile", label: "Profile" },
 ]
+
+export function BottomNavigation({ tab, onSelect }: { tab: Tab; onSelect: (tab: Tab) => void }) {
+  return (
+        <nav className="tabbar" aria-label="Primary navigation">
+          {tabs.map((item) => (
+            <button
+              className={tab === item.id ? "active" : ""}
+              onClick={() => onSelect(item.id)}
+              aria-current={tab === item.id ? "page" : undefined}
+              key={item.id}
+            >
+              <span className="tab-icon">
+                <Icon name={item.id} size={21} />
+              </span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+  )
+}
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("home")
@@ -6371,20 +6395,7 @@ export default function App() {
             />
           )}
         </main>
-        <nav className="tabbar" aria-label="Primary navigation">
-          {tabs.map((item) => (
-            <button
-              className={tab === item.id ? "active" : ""}
-              onClick={() => selectTab(item.id)}
-              key={item.id}
-            >
-              <span className="tab-icon">
-                <Icon name={item.id} size={21} />
-              </span>
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </nav>
+        <BottomNavigation tab={tab} onSelect={selectTab} />
         {showCreate && (
           <CreateEventWizard
             initialEvent={editingEvent}
