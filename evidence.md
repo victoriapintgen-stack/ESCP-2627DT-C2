@@ -1,10 +1,11 @@
+[evidence.md](https://github.com/user-attachments/files/36245215/evidence.md)
 # EventGrid — User Research & Evidence
 
 > **Document:** `evidence.md`  
 > **Project:** EventGrid (working name)  
 > **Course:** Digital Transformation — ESCP Business School  
-> **Version:** 1.0 — 5 November 2026  
-> **Status:** Initial desk research completed; primary user research pending  
+> **Version:** 1.1 — 11 December 2026  
+> **Status:** Desk research completed; primary interviews in progress (see Section 7)  
 > **Related document:** [`strategy.md`](strategy.md)
 
 ## Contents
@@ -15,7 +16,8 @@
 4. [User Research Findings](#4-user-research-findings)
 5. [Key Insights](#5-key-insights)
 6. [Problem Definition](#6-problem-definition)
-7. [References](#references)
+7. [Primary User Research — Interviews](#7-primary-user-research--interviews)
+8. [References](#references)
 
 ---
 
@@ -52,10 +54,10 @@ Initial desk research confirms that digital markets already exist for event prof
 
 ### 1.3 Research Methodology & Sources
 
-| Method | Status as of 5 Nov 2026 | Purpose |
+| Method | Status as of 11 Dec 2026 | Purpose |
 | --- | --- | --- |
 | Desk research: competitor product pages and support documentation | **Completed (initial scan)** | Establish documented existing features and category overlap |
-| Semi-structured interviews with target users | **Not yet conducted** | Validate user behavior, pain points, terminology, and priorities |
+| Semi-structured interviews with target users | **In progress — see [Section 7](#7-primary-user-research--interviews)** | Validate user behavior, pain points, terminology, and priorities |
 | Current-workflow observation / task walkthrough | **Not yet conducted** | Identify concrete friction in real discovery and inquiry processes |
 | Usability testing of a clickable or functional prototype | **Not yet conducted** | Assess whether the proposed workflow is understandable and useful |
 
@@ -170,13 +172,13 @@ These findings establish **market precedents**, not user satisfaction, market si
 
 | ID | Proposed friction | Relevant users | Evidence status |
 | --- | --- | --- | --- |
-| H01 | Searching across multiple categories may require multiple tools or workflows. | Event managers, private organizers | **[H] Unvalidated** |
+| H01 | Searching across multiple categories may require multiple tools or workflows. | Event managers, private organizers | **[H] Initial support — Interview 1** |
 | H02 | Provider qualifications, pricing, and travel coverage may be hard to compare consistently. | All demand-side users | **[H] Unvalidated** |
 | H03 | Incomplete or outdated availability may cause wasted inquiries. | Organizers, providers, venues | **[H] Unvalidated** |
-| H04 | Musicians and smaller suppliers may struggle to reach relevant customers. | Musicians, service providers | **[H] Unvalidated** |
+| H04 | Musicians and smaller suppliers may struggle to reach relevant customers. | Musicians, service providers | **[H] Initial support — Interview 1** |
 | H05 | Unfilled short-notice dates may represent an opportunity for time-limited offers. | Venues, service providers, organizers | **[H] Unvalidated** |
-| H06 | A single person may need to switch between offering and searching for services. | Musicians, managers, suppliers | **[H] Based on proposed concept; validate frequency** |
-| H07 | Lack of credible profile information may reduce willingness to contact unfamiliar providers. | All users | **[H] Unvalidated** |
+| H06 | A single person may need to switch between offering and searching for services. | Musicians, managers, suppliers | **[H] Initial support — Interview 1 (organizer who also DJs)** |
+| H07 | Lack of credible profile information may reduce willingness to contact unfamiliar providers. | All users | **[H] Initial support — Interview 1** |
 
 ### 4.3 User Needs & Expectations
 
@@ -285,6 +287,58 @@ This deliberately describes the **user problem** without prescribing an app, map
 - “What happened when the date or price did not fit?”
 - “Have you ever had a date or service slot go unused? What did you do?”
 - “What would make you trust—or avoid—a new provider profile?”
+
+---
+
+## 7. Primary User Research — Interviews
+
+### Interview 1 — Event organizer & DJ (Rouge 909)
+
+| | |
+| --- | --- |
+| **Interviewee** | Jonathan Pense, founder of Rouge 909 (house / deep-house event series) |
+| **Role(s)** | Event organizer **and** DJ (multi-role professional) |
+| **Context** | Rouge 909 has run events in Maastricht (Tapijn Warehouse, Griendgarage skatepark, boat party on the Maas, The Social Hub), Hamburg (Nachtasyl, Grüner Jäger, Café Schöne Aussichten) and Berlin (Bulbul). |
+| **Date / format** | 11 December 2026 · written answers to a semi-structured interview guide |
+| **Conducted by** | Team C2 |
+| **Limitation** | The interviewee is a member of Team C2. Answers describe real past experiences, but the participant is not independent of the project. |
+
+#### Interview notes
+
+| Topic | What the interviewee said |
+| --- | --- |
+| **Finding venues** | Recent venues were found online, at other events, by seeing events on social media, and through suggestions from people in the scene. |
+| **Booking DJs** | Small DJs are booked directly; larger DJs via their booking agency. The annoying part: "you always have to communicate between the venue and the booking agency", which means "tons of emails" across two different parties. |
+| **Suppliers** | Sound engineer, lighting and security all come through recommendations and own contacts from the music scene. "That's all not online." The team has had problems with cancellations. |
+| **Expanding to a new city** | The hardest part was finding new suppliers: "you don't know where to start" and there are no references or people to give suggestions. |
+| **Both sides of the market** | He also plays as a DJ and is sometimes booked himself, but not often: he is a small DJ and people only find him through recommendation. |
+| **Trust in a new provider** | He would trust a provider who has done events in the past that he considers good. |
+| **Willingness to use an app** | Yes: an app that connects all the needed services and reduces the time spent writing emails between all parties to organize an event. |
+
+#### Key insights (Persona – Activity – Because – But)
+
+> **KI-I1 — Event organizer (coordination)**  
+> An event organizer wants to confirm a DJ and a venue for the same night **because** both must line up for the event to happen, **but** coordination runs through separate email threads with the venue and the booking agency, which costs a lot of time.  
+> **Supports:** H01 → UN01. **New need:** one place to coordinate all parties of one event.
+
+> **KI-I2 — Event organizer (new city)**  
+> An event organizer expanding to a new city wants to find sound, light and security suppliers **because** the event cannot run without them, **but** suppliers are found almost only through personal recommendations, which do not exist yet in a new city.  
+> **Supports:** H01, H07 → UN01, UN03.
+
+> **KI-I3 — Small DJ (supply side)**  
+> A small DJ wants to get booked more often **because** performing is part of his work, **but** he is only found through word of mouth and has no visible profile where organizers could discover him.  
+> **Supports:** H04, H06 → UN04, UN06.
+
+#### Learning card
+
+| | |
+| --- | --- |
+| **We believed that** | Organizers find event services across scattered channels (H01), small performers struggle to reach customers (H04), and trust is a barrier with unknown providers (H07). |
+| **We observed** | All suppliers (sound, light, security) come from personal recommendations and are not found online. DJ bookings require many emails between venue and agency. Cancellations happen. In a new city there is no starting point. The interviewee is both organizer and DJ and is only booked via word of mouth. |
+| **From that we learned that** | The pain is less "finding *a* provider" and more **having no trusted network outside your home city** plus **coordination overhead between several parties**. Trust is built through **past events** the organizer can judge. |
+| **Therefore, we will** | Prioritize (1) provider profiles that show **past events** as a trust signal, (2) location-based discovery of suppliers for organizers in a new city, and (3) one inquiry flow that bundles venue, DJ and suppliers for one event, instead of separate email threads. |
+| **Data reliability** | Low to medium: one interview, and the participant is a team member. |
+| **Action required** | Validate with at least one independent organizer and one venue operator. |
 
 ---
 
