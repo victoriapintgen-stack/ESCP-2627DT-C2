@@ -1,0 +1,10 @@
+{
+  "description": "A mobile-first marketplace connecting event organizers with DJs, venues, crews, and suppliers to discover opportunities, find providers, and create events.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
