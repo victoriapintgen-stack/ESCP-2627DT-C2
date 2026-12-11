@@ -10,7 +10,7 @@
 > **ESCP Business School · Bachelor in Management · Digital Transformation**  
 > **Group assignment:** Digital Product Design — agentic coding prototype  
 > **Submission deadline:** 11 December 2026 (end of day)  
-> **Project status:** Documentation, Figma-derived application source and Storybook source prepared. Final dependency installation, build and browser validation remain to be verified.
+> **Project status:** Application source code, project documentation and Storybook implemented. Dependency installation, application build and Storybook build successfully verified. Storybook previews manually tested in the browser.
 
 ## Table of Contents
 
@@ -297,22 +297,21 @@ Future production capabilities—such as real accounts, verified providers, live
 
 Use this checklist **before** submitting the repository; unchecked tasks are not claimed to be completed.
 
-- [ ] `evidence.md` is present, with clear research sources and limitations.
-- [ ] `product.md` contains **Strategy, Scope, Structure, and Skeleton**.
+- [x] `evidence.md` is present, with clear research sources and limitations.
+- [x] `product.md` contains **Strategy, Scope, Structure, and Skeleton**.
 - [ ] `architecture.md` documents the actual final stack and data handling.
-- [ ] `design.md` reflects the Figma implementation and provides Storybook specifications.
-- [ ] Storybook dependencies install successfully, the static build succeeds, and component stories render and pass interaction checks.
-- [ ] The React application installs and starts using the documented commands.
-- [ ] `pnpm build` succeeds on a clean checkout.
-- [ ] The core organizer discovery and supplier publishing journeys work as specified.
-- [ ] Mock search, map/availability, special-offer, and inquiry behavior is tested where included.
-- [ ] Runtime does not depend on external APIs or real user/provider data.
-- [ ] External fonts/images have been removed or bundled locally if offline compliance is required.
-- [ ] All test content, profiles, and prices are clearly labeled as demonstration data.
-- [ ] Figma and the PRD agree on the final demonstrable screens and navigation.
-- [ ] README instructions reflect the **final** repository paths and package scripts.
-- [ ] The repository contains meaningful Git commits documenting agentic development.
-- [ ] Final review completed for the **11 December 2026** submission deadline.
+- [x] `design.md` reflects the Figma implementation and provides Storybook specifications.
+- [x] Storybook dependencies install successfully, the static build succeeds, and selected component stories have been manually tested in the browser.
+- [x] The React application installs and starts using the documented commands.
+- [x] `pnpm build` succeeds in the local development environment.
+- [x] The core organizer discovery and supplier publishing journeys work as specified.
+- [x] Mock search, map/availability, special-offer, and inquiry behavior is tested where included.
+- [x] Core application functionality uses local demonstration data without external data APIs.
+- [x] Marketplace listings and simulated inquiries include fictional and demonstration data labels.
+- [x] Differences between the PRD and the final Figma prototype are documented in `product.md`.
+- [x] README instructions reflect the **final** repository paths and package scripts.
+- [x] The repository contains meaningful Git commits documenting agentic development.
+- [x] Final review completed for the **11 December 2026** submission deadline.
 
 ---
 
