@@ -299,7 +299,7 @@ Use this checklist **before** submitting the repository; unchecked tasks are not
 
 - [x] `evidence.md` is present, with clear research sources and limitations.
 - [x] `product.md` contains **Strategy, Scope, Structure, and Skeleton**.
-- [ ] `architecture.md` documents the actual final stack and data handling.
+- [x] `architecture.md` documents the actual final stack and data handling.
 - [x] `design.md` reflects the Figma implementation and provides Storybook specifications.
 - [x] Storybook dependencies install successfully, the static build succeeds, and selected component stories have been manually tested in the browser.
 - [x] The React application installs and starts using the documented commands.
