@@ -1,5 +1,8 @@
 [README.md](https://github.com/user-attachments/files/34433379/README.md)
 # GIG — Connect the People Behind Every Event
+## Interactive App Demo
+
+[Try our GIG App](https://www.figma.com/make/jW0nRk5hDlbpdfSqLr8xcn/GIG-APP?t=sFpDh6MmS1gjxoQv-20&fullscreen=1)
 
 **GIG** is a multi-sided digital marketplace concept for the live-music and events industry. It connects musicians and DJs, event managers, service providers, venue operators, and private organizers in one place to **discover talent, offer services, explore venues and availability, find opportunities, and initiate inquiries**.
 
